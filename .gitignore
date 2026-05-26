@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# production build output
+dist/
+
+# local env files
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# generated local artifacts
+repomix-output.xml
