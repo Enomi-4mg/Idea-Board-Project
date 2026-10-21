@@ -12,9 +12,9 @@ function getSupabaseConfig() {
   return { supabaseUrl, supabaseAnonKey };
 }
 
-export function getSupabaseServerClient() {
+export async function getSupabaseServerClient() {
   const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
@@ -42,7 +42,7 @@ export class AuthenticationError extends Error {
 }
 
 export async function getCurrentUser() {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
 
   if (error) return null;

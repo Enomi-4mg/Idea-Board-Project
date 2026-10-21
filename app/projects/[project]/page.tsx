@@ -18,13 +18,14 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-export default async function ProjectDetailPage({
-  params,
-  searchParams
-}: {
-  params: { project: string };
-  searchParams: { status?: string; page?: string };
-}) {
+export default async function ProjectDetailPage(
+  props: {
+    params: Promise<{ project: string }>;
+    searchParams: Promise<{ status?: string; page?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   let project;
 
   try {

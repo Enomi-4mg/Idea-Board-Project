@@ -20,11 +20,12 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-export default async function OrganizeItemPage({
-  params
-}: {
-  params: { id: string };
-}) {
+export default async function OrganizeItemPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   let item;
 
   try {

@@ -119,7 +119,7 @@ export function validateProjectStatus(value: ProjectStatus) {
 }
 
 async function assertOwnedItem(itemId: string, userId: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const { data, error } = await supabase
     .from("items")
     .select("id")
@@ -135,7 +135,7 @@ async function assertOwnedItem(itemId: string, userId: string) {
 async function assertOwnedProjects(projectIds: string[], userId: string) {
   if (projectIds.length === 0) return;
 
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const { data, error } = await supabase
     .from("projects")
     .select("id")
@@ -153,7 +153,7 @@ async function assertOwnedProjects(projectIds: string[], userId: string) {
 }
 
 export async function createProject(input: ProjectInput) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const status = input.status || "active";
 
@@ -180,7 +180,7 @@ export async function updateProject(input: {
   description?: string;
   status?: ProjectStatus;
 }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const updates: Partial<Pick<Project, "name" | "description" | "status">> = {};
 
@@ -217,7 +217,7 @@ export async function archiveProject(id: string) {
 }
 
 export async function listProjects(options: { status?: ProjectStatus } = {}) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   let query = supabase
     .from("projects")
@@ -237,7 +237,7 @@ export async function listProjects(options: { status?: ProjectStatus } = {}) {
 }
 
 export async function listProjectsWithCounts(options: { status?: ProjectStatus } = {}) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const [projectsResult, joinsResult] = await Promise.all([
     listProjects(options),
@@ -258,7 +258,7 @@ export async function listProjectsWithCounts(options: { status?: ProjectStatus }
 }
 
 export async function getProject(id: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { data, error } = await supabase
     .from("projects")
@@ -276,7 +276,7 @@ export async function listItemsForProject(projectId: string, options: {
   page?: number;
   limit?: number;
 } = {}) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const page = normalizePage(options.page);
   const limit = normalizeListLimit(options.limit);
@@ -323,7 +323,7 @@ export async function getItemsForProject(projectId: string, options: Parameters<
 }
 
 export async function getOrCreateProjectsByName(projectNames: string[]) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const names = normalizeProjectNames(projectNames);
 
@@ -362,7 +362,7 @@ export async function getOrCreateProjectsByName(projectNames: string[]) {
 }
 
 export async function getProjectsForItem(itemId: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
 
   await assertOwnedItem(itemId, user.id);
@@ -381,7 +381,7 @@ export async function getProjectsForItem(itemId: string) {
 }
 
 export async function attachProjectsToItem(input: { itemId: string; projectIds: string[] }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const projectIds = normalizeProjectIds(input.projectIds);
 
@@ -407,7 +407,7 @@ export async function attachProjectsToItem(input: { itemId: string; projectIds: 
 }
 
 export async function replaceItemProjects(input: { itemId: string; projectIds: string[] }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const projectIds = normalizeProjectIds(input.projectIds);
 

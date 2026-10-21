@@ -197,7 +197,7 @@ export async function createItem(input: {
   quote_text?: string;
   status?: ItemStatus;
 }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const url = validateUrl(input.url);
   const title = validateTitle(input.title);
@@ -225,7 +225,7 @@ export async function createItem(input: {
 }
 
 export async function getItemsList(options: ItemListOptions = {}) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { page, limit, from, to } = getListRange(options);
   let query = supabase
@@ -258,7 +258,7 @@ export async function getItemsList(options: ItemListOptions = {}) {
 }
 
 export async function getItemsByTag(tagName: string, options: ItemsByTagOptions = {}) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { page, limit, from, to } = getListRange(options);
   let query = supabase
@@ -311,7 +311,7 @@ export async function getItems(options: Parameters<typeof listItems>[0] = {}) {
 }
 
 export async function getNextInboxItem(excludeId?: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   let query = supabase
     .from("items")
@@ -333,7 +333,7 @@ export async function getNextInboxItem(excludeId?: string) {
 }
 
 export async function getFirstPendingItem() {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { data, error } = await supabase
     .from("items")
@@ -350,7 +350,7 @@ export async function getFirstPendingItem() {
 }
 
 export async function getItemDetail(id: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { data, error } = await supabase
     .from("items")
@@ -368,7 +368,7 @@ export async function getItem(id: string) {
 }
 
 export async function getOwnedItemForMetadata(id: string) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { data, error } = await supabase
     .from("items")
@@ -393,7 +393,7 @@ export async function updateItemMetadata(input: {
   metadata_fetched_at?: string | null;
   metadata_error?: string | null;
 }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const updates: Partial<
     Pick<
@@ -424,7 +424,7 @@ export async function updateItemMetadata(input: {
 }
 
 export async function getTags() {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const { data, error } = await supabase
     .from("tags")
@@ -436,7 +436,7 @@ export async function getTags() {
 }
 
 export async function getTagsWithCounts() {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const [tagsResult, joinsResult] = await Promise.all([
     supabase.from("tags").select("*").eq("user_id", user.id).order("name"),
@@ -467,7 +467,7 @@ export async function updateItemWithTags(input: {
   tags?: string[] | string;
   returnItem?: boolean;
 }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
   const tagNames = normalizeTags(input.tags);
 
@@ -574,7 +574,7 @@ export async function organizeItemWithRelations(input: {
   projectIds?: string[];
   projectNames?: string[];
 }) {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   await requireUser();
   const title = validateTitle(input.title);
 
@@ -601,7 +601,7 @@ export async function discardItem(id: string) {
 }
 
 export async function moveInboxItemsToPending() {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
 
   const { data, error } = await supabase

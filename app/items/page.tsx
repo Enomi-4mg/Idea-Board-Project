@@ -7,11 +7,12 @@ import { itemStatuses, itemTypes, ItemStatus, ItemType } from "@/lib/types";
 export const dynamic = "force-dynamic";
 const DEFAULT_PAGE_LIMIT = 50;
 
-export default async function ItemsPage({
-  searchParams
-}: {
-  searchParams: { q?: string; tag?: string; status?: string; type?: string; page?: string };
-}) {
+export default async function ItemsPage(
+  props: {
+    searchParams: Promise<{ q?: string; tag?: string; status?: string; type?: string; page?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const status = searchParams.status && isItemStatus(searchParams.status)
     ? searchParams.status
     : undefined;

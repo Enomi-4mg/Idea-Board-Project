@@ -7,11 +7,12 @@ import { getItemsList } from "@/lib/items";
 export const dynamic = "force-dynamic";
 const DEFAULT_PAGE_LIMIT = 50;
 
-export default async function PoolPage({
-  searchParams
-}: {
-  searchParams: { page?: string };
-}) {
+export default async function PoolPage(
+  props: {
+    searchParams: Promise<{ page?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const itemsPage = await getItemsList({
     status: "inbox",
     page: Number(searchParams.page || "1"),

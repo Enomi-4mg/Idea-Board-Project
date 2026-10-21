@@ -6,13 +6,14 @@ import { getItemsByTag } from "@/lib/items";
 export const dynamic = "force-dynamic";
 const DEFAULT_PAGE_LIMIT = 50;
 
-export default async function TagPage({
-  params,
-  searchParams
-}: {
-  params: { tag: string };
-  searchParams: { page?: string };
-}) {
+export default async function TagPage(
+  props: {
+    params: Promise<{ tag: string }>;
+    searchParams: Promise<{ page?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const tag = decodeURIComponent(params.tag);
   const itemsPage = await getItemsByTag(tag, {
     page: Number(searchParams.page || "1"),

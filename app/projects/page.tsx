@@ -13,11 +13,12 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-export default async function ProjectsPage({
-  searchParams
-}: {
-  searchParams: { status?: string };
-}) {
+export default async function ProjectsPage(
+  props: {
+    searchParams: Promise<{ status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const status = searchParams.status && isProjectStatus(searchParams.status)
     ? searchParams.status
     : undefined;

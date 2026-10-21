@@ -65,7 +65,7 @@ function sanitizeRows<T extends Record<string, unknown>>(rows: T[]) {
 }
 
 export async function getBackupData(): Promise<BackupData> {
-  const supabase = getSupabaseServerClient();
+  const supabase = await getSupabaseServerClient();
   const user = await requireUser();
 
   const [itemsResult, tagsResult, itemTagsResult, projectsResult, itemProjectsResult] = await Promise.all([

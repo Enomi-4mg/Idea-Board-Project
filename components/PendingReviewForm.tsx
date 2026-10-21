@@ -1,7 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
-import { useFormState } from "react-dom";
+import { ReactNode, useActionState } from "react";
 import { reviewPendingItemFormAction, FormActionState } from "@/lib/actions";
 
 const initialState: FormActionState = {
@@ -15,7 +14,7 @@ export function PendingReviewForm({
   children: ReactNode;
   itemId: string;
 }) {
-  const [state, formAction] = useFormState(reviewPendingItemFormAction, initialState);
+  const [state, formAction] = useActionState(reviewPendingItemFormAction, initialState);
   const errorMessage = state?.ok === false ? state.message : null;
 
   return (

@@ -1,7 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
-import { useFormState } from "react-dom";
+import { ReactNode, useActionState } from "react";
 import { organizeItemFormAction, FormActionState } from "@/lib/actions";
 
 const initialState: FormActionState = {
@@ -9,7 +8,7 @@ const initialState: FormActionState = {
 };
 
 export function OrganizeItemForm({ children }: { children: ReactNode }) {
-  const [state, formAction] = useFormState(organizeItemFormAction, initialState);
+  const [state, formAction] = useActionState(organizeItemFormAction, initialState);
   const errorMessage = state?.ok === false ? state.message : null;
 
   return (

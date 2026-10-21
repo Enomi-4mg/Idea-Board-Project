@@ -3,11 +3,12 @@ import { validateUrl } from "@/lib/items";
 
 export const dynamic = "force-dynamic";
 
-export default async function SavePage({
-  searchParams
-}: {
-  searchParams: { url?: string; title?: string; quote?: string; error?: string };
-}) {
+export default async function SavePage(
+  props: {
+    searchParams: Promise<{ url?: string; title?: string; quote?: string; error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const url = searchParams.url || "";
   const title = searchParams.title || url;
   const quote = searchParams.quote || "";

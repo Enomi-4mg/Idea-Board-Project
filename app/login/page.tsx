@@ -4,11 +4,12 @@ import { getCurrentUser } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
-export default async function LoginPage({
-  searchParams
-}: {
-  searchParams: { error?: string };
-}) {
+export default async function LoginPage(
+  props: {
+    searchParams: Promise<{ error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const user = await getCurrentUser();
 
   if (user) {
